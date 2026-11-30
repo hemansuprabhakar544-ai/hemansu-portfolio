@@ -148,6 +148,15 @@
       .tile:hover{transform:none}
       .tile:hover .tile-image,.tile:hover h3,.tile:hover .tile-arrow{transform:none}
     }
+    @media (max-width:700px){
+      .project-art:not(.coming) .art-caption{top:14px;bottom:auto;left:16px;right:16px;width:max-content;max-width:calc(100% - 32px);padding:6px 9px;border-radius:999px;background:rgba(8,9,8,.76);font-size:9px;line-height:1.35;z-index:4}
+      .project-art:not(.coming) .project-title{bottom:17px}
+      .project-title .number{margin-bottom:7px}
+      .project-title h3{line-height:1}
+      .project-title p{display:block;margin:9px 0 0;line-height:1.45}
+      .project-art.coming .project-title{bottom:16px;max-width:58%}
+      .project-art.coming .art-caption{display:none}
+    }
 </style>
 </head>
 <body>
