@@ -73,7 +73,82 @@
     /* Reliable cursor-local reveal for the motorcycle portrait. */
     .hero-visual .hero-fluid{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%);mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;transition:opacity .2s ease;filter:drop-shadow(0 0 18px rgba(201,255,0,.18))}
     .hero.fluid-active .hero-visual .hero-fluid{opacity:1}
-  </style>
+      /* Phone layout: keep the portrait and project imagery in proportion. */
+    @media (max-width:700px){
+      :root{--pad:20px}
+      .site-header{padding:15px var(--pad)}
+      .wordmark{font-size:15px}
+      .header-right{gap:10px}
+      .header-right .contact-link{min-height:42px;padding:10px 14px}
+      .hero{min-height:88svh;padding:78px var(--pad) 22px}
+      .hero-visual{width:min(92vw,390px);height:min(92vw,390px);right:-5vw;top:10%;opacity:.96}
+      .hero-visual .hero-fluid{width:100%;height:100%;inset:0;left:auto;top:auto;transform:none}
+      .hero-title{left:var(--pad);top:auto;bottom:112px;width:90vw;font-size:clamp(42px,11vw,56px);line-height:.88;letter-spacing:-.075em}
+      .hero-title span:last-child{margin-left:4vw}
+      .hero-index{display:none}
+      .hero-bottom{grid-template-columns:1fr auto;gap:10px;padding-top:12px}
+      .hero-bottom p{font-size:15px}
+      .hero-place{font-size:8px;max-width:130px}
+      .intro{padding:72px var(--pad);gap:20px}
+      .intro-copy{font-size:clamp(32px,8.8vw,48px)}
+      .work{padding:0 var(--pad) 72px}
+      .section-head{gap:8px 12px;padding:14px 0 18px}
+      .section-head h2{font-size:11px}
+      .section-head span{font-size:9px}
+      .project{margin-bottom:66px}
+      .project-meta{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:13px 0}
+      .project-name{font-size:11px}
+      .project-type{font-size:9px;grid-column:1;grid-row:2}
+      .project-count{font-size:9px;grid-column:2;grid-row:1/3}
+      .project-art{aspect-ratio:4/3;height:auto;min-height:0;max-height:none}
+      .project-art img{object-fit:contain}
+      .project-title,.project-art.aircraft .project-title{top:auto;bottom:15px;left:16px;right:16px;max-width:78%;text-align:left;transform:none}
+      .project-title .number{font-size:8px;margin-bottom:8px}
+      .project-title h3{font-size:clamp(32px,9vw,48px);line-height:.9}
+      .project-title p{font-size:10px;max-width:230px;margin-top:10px}
+      .project-art.coming{aspect-ratio:4/3}
+      .project-art.coming .project-title{left:16px;bottom:14px;max-width:58%}
+      .project-art.coming .project-title h3{font-size:clamp(28px,8vw,42px)}
+      .coming-poster{left:16px;top:12%;font-size:clamp(38px,10.5vw,66px)}
+      .project-foot{display:block;padding-top:14px}
+      .project-foot p{font-size:15px}
+      .project-foot .detail{font-size:11px;margin-top:12px}
+      .other-work{padding:0 var(--pad) 74px}
+      .other-grid{grid-template-columns:1fr}
+      .tile{min-height:0;padding:22px;gap:24px}
+      .tile-image{height:190px}
+      .tile>div{min-height:0}
+      .tile h3{font-size:clamp(38px,10vw,52px);margin-bottom:9px}
+      .tile p{font-size:12px;max-width:38ch}
+      .tile-arrow{font-size:22px}
+      .about{grid-template-columns:1fr;gap:18px;padding:72px var(--pad)}
+      .about h2{font-size:clamp(52px,13vw,76px);margin:28px 0 0}
+      .about-copy{padding-top:12px}
+      .about-copy p{font-size:clamp(20px,5.8vw,24px);margin-bottom:28px}
+      .about-copy .small{font-size:12px}
+      .about-tags{gap:7px;margin-top:24px}
+      .about-tags span{font-size:9px;padding:8px 10px}
+      .contact{padding:72px var(--pad) 28px}
+      .contact-top{gap:16px;font-size:9px}
+      .contact h2{font-size:clamp(56px,15vw,76px);line-height:.9;margin:68px 0 45px}
+      .contact-details{display:grid;gap:13px;font-size:12px;margin-bottom:58px}
+      .footer{font-size:8px;gap:12px}
+      .footer-links{gap:12px}
+    }
+    @media (max-width:390px){
+      .hero-title{font-size:clamp(39px,10.7vw,46px);bottom:108px}
+      .hero-place{max-width:110px}
+      .project-art{aspect-ratio:1/1}
+      .project-art.coming{aspect-ratio:1/1}
+      .tile{padding:18px}
+      .tile-image{height:170px}
+      .footer-links{width:100%;order:3}
+    }
+    @media (hover:none){
+      .tile:hover{transform:none}
+      .tile:hover .tile-image,.tile:hover h3,.tile:hover .tile-arrow{transform:none}
+    }
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
