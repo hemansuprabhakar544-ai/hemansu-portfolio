@@ -70,6 +70,9 @@
     body{letter-spacing:-.02em}.header-right a{letter-spacing:-.01em}.section-head{gap:20px}.project-meta{column-gap:24px}.project-title h3{letter-spacing:-.06em;line-height:.94}.project-title .number{letter-spacing:.12em;line-height:1.4}.project-title p{letter-spacing:0;line-height:1.55}.project-art.coming .project-title h3{letter-spacing:-.06em;line-height:.94}.project-foot p{letter-spacing:-.012em;line-height:1.45}.project-foot .detail{font-size:clamp(12px,1.05vw,14px);line-height:1.6;letter-spacing:-.005em;color:#c4c6bf;max-width:300px}.art-caption{font-size:12px;line-height:1.4;letter-spacing:.075em}.other-intro{letter-spacing:-.02em;line-height:1.42}.tile{align-items:stretch}.tile-no{letter-spacing:.1em;line-height:1.4}.tile-image{margin-inline:auto}.tile>div{min-height:100px;display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}.tile h3{font-size:clamp(38px,4.8vw,68px);letter-spacing:-.052em;line-height:.94;margin:0 0 10px;overflow-wrap:normal}.tile[data-index="05"] h3{letter-spacing:-.035em}.tile p{font-size:13px;letter-spacing:-.005em;line-height:1.5;max-width:38ch}.tile-arrow{line-height:1}.about h2{letter-spacing:-.075em;line-height:.86}.about-copy p{letter-spacing:-.04em;line-height:1.28}.about-copy .small{letter-spacing:.005em;line-height:1.65}.contact h2{letter-spacing:-.09em;line-height:.84;margin-bottom:45px}.contact-details{display:flex;flex-wrap:wrap;gap:12px 30px;margin:0 0 90px;font-size:14px;letter-spacing:-.01em;color:var(--muted)}.contact-details a{transition:color .2s}.contact-details a:hover{color:var(--acid)}.coming-poster{letter-spacing:-.075em;line-height:.8}.footer{letter-spacing:.1em;line-height:1.5}
     .hero-visual .hero-fluid{width:100%;height:100%;inset:0;left:0;top:0;transform:none;border-radius:50%;overflow:hidden;clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%);transform-origin:center}.hero-visual .hero-base{clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%)}
     @media(max-width:700px){.hero-visual .hero-fluid{width:100%;height:100%;inset:0;left:0;top:0;transform:none;clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%)}.hero-visual .hero-base{clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%)}.section-head{gap:10px 16px;flex-wrap:wrap}.project-meta{column-gap:14px}.art-caption{font-size:11px;letter-spacing:.055em}.project-foot .detail{font-size:12px}.tile{min-height:430px}.tile-image{height:210px}.tile>div{min-height:88px}.tile h3{font-size:clamp(36px,9vw,54px);letter-spacing:-.045em;line-height:.96}.tile p{font-size:12px;max-width:34ch}.project-title h3{letter-spacing:-.055em}.contact h2{letter-spacing:-.075em;margin-bottom:32px}.contact-details{font-size:13px;gap:12px 20px;margin-bottom:70px}}
+    /* Reliable cursor-local reveal for the motorcycle portrait. */
+    .hero-visual .hero-fluid{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%);mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;transition:opacity .2s ease;filter:drop-shadow(0 0 18px rgba(201,255,0,.18))}
+    .hero.fluid-active .hero-visual .hero-fluid{opacity:1}
   </style>
 </head>
 <body>
@@ -88,7 +91,7 @@
         <div class="mono available"><i class="dot"></i> Available for opportunities</div>
         <p class="hero-note mono">Industrial designer<br>Ahmedabad, India</p>
       </div>
-      <div class="hero-visual" aria-hidden="true"><img class="hero-base" src="assets/hemansu-portrait.jpg" alt="" /><svg class="hero-fluid" viewBox="0 0 1000 1000" preserveAspectRatio="none"><defs><filter id="organic-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="2" seed="7" result="texture"><animate attributeName="baseFrequency" values=".018 .026;.026 .018;.018 .026" dur="7s" repeatCount="indefinite" /></feTurbulence><feDisplacementMap in="SourceGraphic" in2="texture" scale="42" xChannelSelector="R" yChannelSelector="G" result="wavy" /><feGaussianBlur in="wavy" stdDeviation="2" /></filter><mask id="rider-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><ellipse class="organic-blob" cx="500" cy="500" rx="180" ry="190" fill="white" filter="url(#organic-edge)" /></mask></defs><image href="assets/hemansu-riding.jpg" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid meet" mask="url(#rider-mask)" /></svg></div>
+      <div class="hero-visual" aria-hidden="true"><img class="hero-base" src="assets/hemansu-portrait.jpg" alt="" /><img class="hero-fluid" src="assets/hemansu-riding.jpg" alt="" /></div>
       <svg class="filter-defs" aria-hidden="true"><filter id="liquid-warp"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="7" result="noise"><animate attributeName="baseFrequency" values=".014 .02;.022 .012;.014 .02" dur="8s" repeatCount="indefinite" /></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
       <div class="hero-index mono"><span>Portfolio</span><span>2026</span></div>
       <h1 class="hero-title"><span>Designing</span><span>what’s next.</span></h1>
@@ -154,7 +157,6 @@
   <script>
     const hero=document.querySelector('.hero');
     const heroVisual=document.querySelector('.hero-visual');
-    const organicBlob=heroVisual.querySelector('.organic-blob');
     const revealTargets=document.querySelectorAll('.intro > *, .section-head > *, .project-meta > *, .art-caption, .tile, .about > *, .contact-top > *, .contact h2, .footer > *');
     const revealTriggers=new Map();
     revealTargets.forEach((target)=>{
@@ -183,11 +185,10 @@
     hero.addEventListener('pointermove',(event)=>{
       if(event.pointerType==='touch') return;
       const bounds=heroVisual.getBoundingClientRect();
-      const revealBounds=heroVisual.querySelector('.hero-fluid').getBoundingClientRect();
-      const x=Math.max(0,Math.min(100,(event.clientX-revealBounds.left)/revealBounds.width*100));
-      const y=Math.max(0,Math.min(100,(event.clientY-revealBounds.top)/revealBounds.height*100));
-      organicBlob.setAttribute('cx',`${x*10}`);
-      organicBlob.setAttribute('cy',`${y*10}`);
+      const x=Math.max(0,Math.min(100,(event.clientX-bounds.left)/bounds.width*100));
+      const y=Math.max(0,Math.min(100,(event.clientY-bounds.top)/bounds.height*100));
+      heroVisual.style.setProperty('--fluid-x',`${x}%`);
+      heroVisual.style.setProperty('--fluid-y',`${y}%`);
       const inCircle=Math.hypot(x-50,y-50)<=49;
       hero.classList.toggle('fluid-active',event.clientX>=bounds.left&&event.clientX<=bounds.right&&event.clientY>=bounds.top&&event.clientY<=bounds.bottom&&inCircle);
     });
