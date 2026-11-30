@@ -73,7 +73,7 @@
     /* Reliable cursor-local reveal for the motorcycle portrait. */
     .hero-visual .hero-fluid{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%);mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 20% 22% at var(--fluid-x,50%) var(--fluid-y,50%),#000 56%,rgba(0,0,0,.96) 74%,transparent 100%);mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;transition:opacity .2s ease;filter:drop-shadow(0 0 18px rgba(201,255,0,.18))}
     .hero.fluid-active .hero-visual .hero-fluid{opacity:1}
-      /* Phone layout: keep the portrait and project imagery in proportion. */
+      /* Phone layout: keep the portrait and project imagery in proportion. */ /* Also tune for common compact phone widths. */
     @media (max-width:700px){
       :root{--pad:20px}
       .site-header{padding:15px var(--pad)}
