@@ -157,9 +157,42 @@
       .project-art.coming .project-title{bottom:16px;max-width:58%}
       .project-art.coming .art-caption{display:none}
     }
+
+    /* Portfolio refinement: readable portrait, paced sections, and restrained motion */
+    .reading-progress{position:fixed;inset:0 0 auto;height:2px;z-index:30;pointer-events:none;background:transparent}
+    .reading-progress span{display:block;width:100%;height:100%;background:var(--acid);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 10px #c9ff0088}
+    .hero-visual{z-index:1;right:4.5vw;top:13%;width:min(39vw,530px);height:min(53vw,610px);opacity:1}
+    .hero-visual .hero-base{object-position:68% 48%;opacity:.88!important;filter:saturate(.82) contrast(1.12)}
+    .hero-visual .hero-fluid{opacity:0;mask-image:radial-gradient(circle 145px at var(--fluid-x,57%) var(--fluid-y,48%),#000 35%,rgba(0,0,0,.88) 57%,transparent 100%);transition:opacity .2s ease,mask-image .08s linear}
+    .hero.fluid-active .hero-visual .hero-fluid{opacity:1}
+    .intro{padding-top:clamp(70px,10vw,135px);padding-bottom:clamp(70px,9vw,120px)}
+    .project{margin-bottom:clamp(52px,7vw,100px)}
+    .project-foot{gap:clamp(20px,4vw,56px);padding-top:24px}
+    .project-foot p{line-height:1.52}
+    .project-foot .detail{font-size:12px;line-height:1.65}
+    .other-work{padding-bottom:clamp(80px,10vw,125px)}
+    .motion-ready .project-foot > *{opacity:0;transform:translate3d(0,28px,0);filter:blur(2px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .8s ease}
+    .motion-ready .project-foot.is-visible > *{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+    .motion-ready .project-foot.is-visible > :nth-child(2){transition-delay:100ms}
+    @media(max-width:700px){
+      .hero-visual{right:4vw;top:33%;width:56vw;height:72vw;min-width:0;min-height:0}
+      .hero-visual .hero-base{object-position:68% 46%}
+      .hero-title{width:66vw;font-size:clamp(38px,10.5vw,54px);line-height:.85}
+      .hero-title span:last-child{margin-left:0}
+      .hero-visual .hero-fluid{mask-image:radial-gradient(circle 95px at var(--fluid-x,57%) var(--fluid-y,48%),#000 33%,rgba(0,0,0,.86) 58%,transparent 100%)}
+      .project{margin-bottom:56px}
+      .project-foot{padding-top:16px}
+      .project-foot p{font-size:15px;line-height:1.55}
+      .project-foot .detail{font-size:11px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .reading-progress span{box-shadow:none}
+      .motion-ready .project-foot > *{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+    }
 </style>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="wordmark" href="#top">HEMANSU®</a>
@@ -175,7 +208,7 @@
         <div class="mono available"><i class="dot"></i> Available for opportunities</div>
         <p class="hero-note mono">Industrial designer<br>Ahmedabad, India</p>
       </div>
-      <div class="hero-visual" aria-hidden="true"><img class="hero-base" src="assets/hemansu-portrait.jpg" alt="" /><img class="hero-fluid" src="assets/hemansu-riding.jpg" alt="" /></div>
+      <div class="hero-visual" aria-hidden="true"><img class="hero-base" src="assets/hemansu-portrait.jpg" alt="" fetchpriority="high" decoding="async" /><img class="hero-fluid" src="assets/hemansu-riding.jpg" alt="" decoding="async" /></div>
       <svg class="filter-defs" aria-hidden="true"><filter id="liquid-warp"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="7" result="noise"><animate attributeName="baseFrequency" values=".014 .02;.022 .012;.014 .02" dur="8s" repeatCount="indefinite" /></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
       <div class="hero-index mono"><span>Portfolio</span><span>2026</span></div>
       <h1 class="hero-title"><span>Designing</span><span>what’s next.</span></h1>
@@ -194,7 +227,7 @@
       <article class="project">
         <div class="project-meta mono"><span class="project-name"><a href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590955" target="_blank" rel="noreferrer">HydraSense ↗</a></span><span class="project-type">Product system · Sports & wellness</span><span class="project-count">01</span></div>
         <a class="project-art hydration" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590955" target="_blank" rel="noreferrer" aria-label="View the HydraSense case study on Behance. Scroll to animate the project view.">
-          <img class="base" src="assets/hydrasense-hero.jpg" alt="HydraSense wearable and adaptive dispenser in a gym setting" />
+          <img class="base" src="assets/hydrasense-hero.jpg" loading="lazy" decoding="async" alt="HydraSense wearable and adaptive dispenser in a gym setting" />
           <div class="project-title"><span class="number mono">01 — Product system</span><h3>Hydra<br>Sense</h3></div>
           <div class="art-caption mono"><span class="line"></span> Bio-adaptive hydration system</div>
         </a>
@@ -203,7 +236,7 @@
       <article class="project">
         <div class="project-meta mono"><span class="project-name"><a href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728719" target="_blank" rel="noreferrer">B‑2 Spirit Bomber ↗</a></span><span class="project-type">Aviation · Form study</span><span class="project-count">02</span></div>
         <a class="project-art aircraft" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728719" target="_blank" rel="noreferrer" aria-label="View the B-2 Spirit Bomber case study on Behance. Scroll to animate the project view.">
-          <img class="base" src="assets/spirit-bomber-hero.jpg" alt="Northrop B-2 Spirit bomber flying above the clouds at dusk" />
+          <img class="base" src="assets/spirit-bomber-hero.jpg" loading="lazy" decoding="async" alt="Northrop B-2 Spirit bomber flying above the clouds at dusk" />
           <div class="project-title"><span class="number mono">02 — Biomimetic flight</span><h3>Silent<br>instinct.</h3></div>
           <div class="art-caption mono"><span class="line"></span> Northrop B-2 Spirit · Form study</div>
         </a>
@@ -212,7 +245,7 @@
       <article class="project">
         <div class="project-meta mono"><span class="project-name"><a href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1518577427" target="_blank" rel="noreferrer">R21 Electric Motorcycle ↗</a></span><span class="project-type">Mobility · Summer internship · Switch.Bike</span><span class="project-count">03</span></div>
         <a class="project-art r21-art" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1518577427" target="_blank" rel="noreferrer" aria-label="View the R21 electric motorcycle internship case study on Behance.">
-          <img class="base" src="assets/r21-preview.jpg" alt="R21 electric motorcycle concept on an open road at sunset" />
+          <img class="base" src="assets/r21-preview.jpg" loading="lazy" decoding="async" alt="R21 electric motorcycle concept on an open road at sunset" />
           <div class="project-title"><span class="number mono">03 — Three-month summer internship</span><h3>R21<br>Electric.</h3><p>A motorcycle redesign developed at Switch.Bike, Ahmedabad. Explore the full process and final build on Behance.</p></div>
           <div class="art-caption mono"><span class="line"></span> Switch.Bike · R21 electric motorcycle</div>
         </a>
@@ -223,8 +256,8 @@
       <div class="section-head mono"><h2>More explorations</h2><span>In the studio</span><span>04 — 05</span></div>
       <p class="other-intro">A wider look at the questions I like to explore — from everyday objects to expressive product forms.</p>
       <div class="other-grid">
-        <a class="tile" data-index="04" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728717" target="_blank" rel="noreferrer"><span class="tile-no mono">04 / PRODUCT STUDY</span><img class="tile-image" src="assets/clearcut-project.jpg" alt="Clearcut rectangular product render with a perforated white strip, shown in full" /><div><h3>ClearCut</h3><p>ClearCut tackles razor clogging with a manually powered spring mechanism that jets water through the razor. An integrated cloth lets you wipe away the loosened hair, without picking it out by hand.</p></div><span class="tile-arrow">↗</span></a>
-        <a class="tile" data-index="05" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590985" target="_blank" rel="noreferrer"><span class="tile-no mono">05 / CASIO REBRANDING</span><img class="tile-image" src="assets/gshock-casio-clean.jpg" alt="Casio G-Shock G2100 rebranding render with two cylindrical boxes, shown in full" /><div><h3>G-Shock</h3><p>The G‑Shock G2100 redesign gives the premium watch a distinct identity. Its packaging carries the range’s rugged, street-style character, setting it apart from the standard box used across price points.</p></div><span class="tile-arrow">↗</span></a>
+        <a class="tile" data-index="04" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728717" target="_blank" rel="noreferrer"><span class="tile-no mono">04 / PRODUCT STUDY</span><img class="tile-image" src="assets/clearcut-project.jpg" loading="lazy" decoding="async" alt="Clearcut rectangular product render with a perforated white strip, shown in full" /><div><h3>ClearCut</h3><p>ClearCut tackles razor clogging with a manually powered spring mechanism that jets water through the razor. An integrated cloth lets you wipe away the loosened hair, without picking it out by hand.</p></div><span class="tile-arrow">↗</span></a>
+        <a class="tile" data-index="05" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590985" target="_blank" rel="noreferrer"><span class="tile-no mono">05 / CASIO REBRANDING</span><img class="tile-image" src="assets/gshock-casio-clean.jpg" loading="lazy" decoding="async" alt="Casio G-Shock G2100 rebranding render with two cylindrical boxes, shown in full" /><div><h3>G-Shock</h3><p>The G‑Shock G2100 redesign gives the premium watch a distinct identity. Its packaging carries the range’s rugged, street-style character, setting it apart from the standard box used across price points.</p></div><span class="tile-arrow">↗</span></a>
       </div>
     </section>
     <section class="about" id="about">
@@ -241,7 +274,7 @@
   <script>
     const hero=document.querySelector('.hero');
     const heroVisual=document.querySelector('.hero-visual');
-    const revealTargets=document.querySelectorAll('.intro > *, .section-head > *, .project-meta > *, .art-caption, .tile, .about > *, .contact-top > *, .contact h2, .footer > *');
+    const revealTargets=document.querySelectorAll('.hero-bottom > *, .intro > *, .section-head > *, .project-meta > *, .art-caption, .project-foot, .other-intro, .tile, .about > *, .contact-top > *, .contact h2, .footer > *');
     const revealTriggers=new Map();
     revealTargets.forEach((target)=>{
       target.classList.add('scroll-reveal');
@@ -250,7 +283,7 @@
       const fromLeft=(rect.left+rect.width/2)<viewportWidth/2;
       const offset=fromLeft?-(rect.right+32):(viewportWidth-rect.left+32);
       target.style.setProperty('--reveal-x',`${offset}px`);
-      const trigger=target.closest('.intro, .section-head, .project-meta, .project-art, .other-grid, .about, .contact-top, .contact, .footer')||target.parentElement;
+      const trigger=target.closest('.hero-bottom, .intro, .section-head, .project-meta, .project-art, .project-foot, .other-intro, .other-grid, .about, .contact-top, .contact, .footer')||target.parentElement;
       if(!revealTriggers.has(trigger)) revealTriggers.set(trigger,[]);
       revealTriggers.get(trigger).push(target);
     });
@@ -276,7 +309,24 @@
       const inCircle=Math.hypot(x-50,y-50)<=49;
       hero.classList.toggle('fluid-active',event.clientX>=bounds.left&&event.clientX<=bounds.right&&event.clientY>=bounds.top&&event.clientY<=bounds.bottom&&inCircle);
     });
+    heroVisual.addEventListener('pointerdown',(event)=>{
+      if(event.pointerType!=='touch') return;
+      const bounds=heroVisual.getBoundingClientRect();
+      const x=Math.max(0,Math.min(100,(event.clientX-bounds.left)/bounds.width*100));
+      const y=Math.max(0,Math.min(100,(event.clientY-bounds.top)/bounds.height*100));
+      heroVisual.style.setProperty('--fluid-x',`${x}%`);
+      heroVisual.style.setProperty('--fluid-y',`${y}%`);
+      hero.classList.toggle('fluid-active');
+    });
     hero.addEventListener('pointerleave',()=>hero.classList.remove('fluid-active'));
+    const progressFill=document.querySelector('.reading-progress span');
+    const updateReadingProgress=()=>{
+      const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+      progressFill.style.transform=`scaleX(${maxScroll>0?window.scrollY/maxScroll:0})`;
+    };
+    window.addEventListener('scroll',updateReadingProgress,{passive:true});
+    window.addEventListener('resize',updateReadingProgress);
+    updateReadingProgress();
     document.body.classList.add('motion-ready');
     const projectObserver=new IntersectionObserver((entries)=>{
       entries.forEach(entry=>entry.target.classList.toggle('is-in',entry.isIntersecting));
