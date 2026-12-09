@@ -232,6 +232,48 @@
       .tile:hover{transform:none!important}
       .motion-ready .project-art{transform:none!important;scale:1!important}
     }
+
+    /* Project context: use the open space to show the design thinking */
+    .approach{padding:0 var(--pad) clamp(70px,9vw,120px)}
+    .approach-head{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:11px}
+    .approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:linear-gradient(135deg,#11130e,#0b0c0a)}
+    .approach-card{min-height:185px;padding:clamp(20px,3vw,38px);position:relative}
+    .approach-card:not(:last-child){border-right:1px solid var(--line)}
+    .approach-index{color:var(--acid);font-size:10px}
+    .approach-card h3{margin:24px 0 9px;font-size:clamp(19px,2.2vw,28px);letter-spacing:-.055em;font-weight:600}
+    .approach-card p{max-width:270px;margin:0;color:var(--muted);font-size:13px;line-height:1.55;letter-spacing:-.01em}
+    .project-story{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--line);padding-top:14px}
+    .project-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0}
+    .project-steps li{padding:14px clamp(14px,2.3vw,28px) 8px 0;position:relative}
+    .project-steps li:not(:last-child){border-right:1px solid var(--line);margin-right:clamp(14px,2.3vw,28px)}
+    .step-code{color:var(--acid);font-size:9px;letter-spacing:.12em}
+    .project-steps h4{margin:10px 0 6px;font-size:15px;line-height:1.15;font-weight:600;letter-spacing:-.035em}
+    .project-steps p{max-width:290px;margin:0;color:var(--muted);font-size:12px;line-height:1.5;letter-spacing:-.005em}
+    .tile-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .tile-steps span{border:1px solid color-mix(in srgb,var(--tile-accent) 42%,transparent);border-radius:999px;padding:6px 8px;color:var(--tile-accent);font-size:8px;letter-spacing:.09em;line-height:1}
+    .approach-card,.project-steps li,.tile-steps{transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .65s ease}
+    @media(max-width:700px){
+      .approach{padding-bottom:72px}
+      .approach-head{font-size:9px}
+      .approach-grid{grid-template-columns:1fr}
+      .approach-card{min-height:0;padding:18px;display:grid;grid-template-columns:38px 1fr;gap:0 8px}
+      .approach-card:not(:last-child){border-right:0;border-bottom:1px solid var(--line)}
+      .approach-card h3{margin:0 0 6px;font-size:20px}
+      .approach-card p{grid-column:2;font-size:12px;max-width:none}
+      .approach-index{grid-row:1 / span 2;padding-top:3px}
+      .project-story{margin-top:22px}
+      .project-steps{grid-template-columns:1fr}
+      .project-steps li{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:0 12px;padding:13px 0}
+      .project-steps li:not(:last-child){border-right:0;border-bottom:1px solid var(--line);margin:0}
+      .step-code{grid-row:1 / span 2;font-size:8px;padding-top:2px}
+      .project-steps h4{margin:0 0 5px;font-size:14px}
+      .project-steps p{grid-column:2;font-size:11px;max-width:none}
+      .tile-steps{gap:5px}
+      .tile-steps span{font-size:7px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .approach-card,.project-steps li,.tile-steps{transition:none!important;opacity:1!important;transform:none!important}
+    }
 </style>
 </head>
 <body>
@@ -265,6 +307,14 @@
       <p class="eyebrow mono">A point of view / 01</p>
       <p class="intro-copy">I design for the moments where <span class="soft">people, products and possibility meet.</span></p>
     </section>
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="approach-head mono"><span>How I approach a problem</span><span>Curiosity, made practical</span></div>
+      <div class="approach-grid">
+        <article class="approach-card"><span class="approach-index mono">01</span><h3 id="approach-title">Understand</h3><p>Start with the people, context and constraints around the problem.</p></article>
+        <article class="approach-card"><span class="approach-index mono">02</span><h3>Explore</h3><p>Look beyond the obvious brief for references, questions and new directions.</p></article>
+        <article class="approach-card"><span class="approach-index mono">03</span><h3>Make tangible</h3><p>Refine form, function and details until the idea works as a product.</p></article>
+      </div>
+    </section>
     <section class="work" id="work">
       <div class="section-head mono"><h2>Selected work</h2><span>2024 — 2026</span><span>01 / 03</span></div>
       <article class="project">
@@ -276,6 +326,11 @@
           <div class="art-caption mono"><span class="line"></span> Bio-adaptive hydration system</div>
         </a>
         <div class="project-foot"><p>HydraSense is a real-time hydration concept for athletes. A wearable armband is designed to track vitals such as blood oxygen and glucose, then relay readings to a kiosk that prepares a drink tailored to the athlete’s needs in the moment.</p><p class="detail">Wearable sensing → personalized hydration<br>Sports & wellness concept</p></div>
+        <div class="project-story"><ol class="project-steps">
+          <li><span class="step-code mono">01 / SENSE</span><h4>Read the moment</h4><p>The armband captures the athlete’s current vitals.</p></li>
+          <li><span class="step-code mono">02 / INTERPRET</span><h4>Connect the system</h4><p>Live readings move from wearable to kiosk.</p></li>
+          <li><span class="step-code mono">03 / RESPOND</span><h4>Make it personal</h4><p>The kiosk prepares a drink for the athlete’s needs.</p></li>
+        </ol></div>
       </article>
       <div class="work-thread" aria-hidden="true"><span></span></div>
       <article class="project">
@@ -287,6 +342,11 @@
           <div class="art-caption mono"><span class="line"></span> Northrop B-2 Spirit · Form study</div>
         </a>
         <div class="project-foot"><p>The B‑2 Spirit’s stealth role set the design challenge. I looked for an animal that flies silently and found a reference in the barn owl. Its natural form and quiet flight inspired this redesign study.</p><p class="detail">Biomimicry · Form exploration<br>Reference: barn owl</p></div>
+        <div class="project-story"><ol class="project-steps">
+          <li><span class="step-code mono">01 / QUESTION</span><h4>Start with stealth</h4><p>How can the redesign express the bomber’s quiet, hard-to-track character?</p></li>
+          <li><span class="step-code mono">02 / REFERENCE</span><h4>Study the barn owl</h4><p>Use its natural form and silent flight as a source of inspiration.</p></li>
+          <li><span class="step-code mono">03 / REINTERPRET</span><h4>Translate the idea</h4><p>Carry that inspiration into a new aircraft form study.</p></li>
+        </ol></div>
       </article>
       <div class="work-thread" aria-hidden="true"><span></span></div>
       <article class="project">
@@ -298,14 +358,19 @@
           <div class="art-caption mono"><span class="line"></span> Switch.Bike · R21 electric motorcycle</div>
         </a>
         <div class="project-foot"><p>A three-month summer internship focused on developing an electric motorcycle redesign. The work moved from component selection and proportion studies through CAD iterations, physical build coordination and final visualization.</p><p class="detail">Concept specifications<br>160 km range · 70 km/h top speed<br>IP68 battery protection · 1340–1350 mm wheelbase<br>785–790 mm seat height · 26–27° rake</p></div>
+        <div class="project-story"><ol class="project-steps">
+          <li><span class="step-code mono">01 / CONTEXT</span><h4>Modern heritage utility</h4><p>Set a direction for an electric motorcycle with familiar character and everyday purpose.</p></li>
+          <li><span class="step-code mono">02 / IDEATE</span><h4>Evolve the form</h4><p>Explore proportions through sketches, form studies and CAD iterations.</p></li>
+          <li><span class="step-code mono">03 / INTEGRATE</span><h4>Resolve the whole</h4><p>Bring components together into a cohesive motorcycle design.</p></li>
+        </ol></div>
       </article>
     </section>
     <section class="other-work">
       <div class="section-head mono"><h2>More explorations</h2><span>In the studio</span><span>04 — 05</span></div>
       <p class="other-intro">A wider look at the questions I like to explore — from everyday objects to expressive product forms.</p>
       <div class="other-grid">
-        <a class="tile" data-index="04" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728717" target="_blank" rel="noreferrer"><span class="tile-no mono">04 / PRODUCT STUDY</span><img class="tile-image" src="assets/clearcut-project.jpg" loading="lazy" decoding="async" alt="Clearcut rectangular product render with a perforated white strip, shown in full" /><div><h3>ClearCut</h3><p>ClearCut tackles razor clogging with a manually powered spring mechanism that jets water through the razor. An integrated cloth lets you wipe away the loosened hair, without picking it out by hand.</p></div><span class="tile-arrow">↗</span></a>
-        <a class="tile" data-index="05" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590985" target="_blank" rel="noreferrer"><span class="tile-no mono">05 / CASIO REBRANDING</span><img class="tile-image" src="assets/gshock-casio-clean.jpg" loading="lazy" decoding="async" alt="Casio G-Shock G2100 rebranding render with two cylindrical boxes, shown in full" /><div><h3>G-Shock</h3><p>The G‑Shock G2100 redesign gives the premium watch a distinct identity. Its packaging carries the range’s rugged, street-style character, setting it apart from the standard box used across price points.</p></div><span class="tile-arrow">↗</span></a>
+        <a class="tile" data-index="04" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423728717" target="_blank" rel="noreferrer"><span class="tile-no mono">04 / PRODUCT STUDY</span><img class="tile-image" src="assets/clearcut-project.jpg" loading="lazy" decoding="async" alt="Clearcut rectangular product render with a perforated white strip, shown in full" /><div><h3>ClearCut</h3><p>ClearCut tackles razor clogging with a manually powered spring mechanism that jets water through the razor. An integrated cloth lets you wipe away the loosened hair, without picking it out by hand.</p><div class="tile-steps mono"><span>01 / CLEAR THE BLADE</span><span>02 / SPRING JET</span><span>03 / WIPE CLEAN</span></div></div><span class="tile-arrow">↗</span></a>
+        <a class="tile" data-index="05" href="https://www.behance.net/gallery/246307411/PORTFOLIO-2026/modules/1423590985" target="_blank" rel="noreferrer"><span class="tile-no mono">05 / CASIO REBRANDING</span><img class="tile-image" src="assets/gshock-casio-clean.jpg" loading="lazy" decoding="async" alt="Casio G-Shock G2100 rebranding render with two cylindrical boxes, shown in full" /><div><h3>G-Shock</h3><p>The G‑Shock G2100 redesign gives the premium watch a distinct identity. Its packaging carries the range’s rugged, street-style character, setting it apart from the standard box used across price points.</p><div class="tile-steps mono"><span>01 / G2100 RANGE</span><span>02 / RUGGED IDENTITY</span><span>03 / DISTINCT PACKAGE</span></div></div><span class="tile-arrow">↗</span></a>
       </div>
     </section>
     <section class="about" id="about">
@@ -322,7 +387,7 @@
   <script>
     const hero=document.querySelector('.hero');
     const heroVisual=document.querySelector('.hero-visual');
-    const revealTargets=document.querySelectorAll('.hero-bottom > *, .intro > *, .section-head > *, .project-meta > *, .art-caption, .project-foot, .work-thread, .other-intro, .tile, .about > *, .contact-top > *, .contact h2, .footer > *');
+    const revealTargets=document.querySelectorAll('.hero-bottom > *, .intro > *, .approach-head > *, .approach-card, .section-head > *, .project-meta > *, .art-caption, .project-foot, .project-steps li, .work-thread, .other-intro, .tile, .tile-steps, .about > *, .contact-top > *, .contact h2, .footer > *');
     const revealTriggers=new Map();
     revealTargets.forEach((target)=>{
       target.classList.add('scroll-reveal');
@@ -331,7 +396,7 @@
       const fromLeft=(rect.left+rect.width/2)<viewportWidth/2;
       const offset=fromLeft?-(rect.right+32):(viewportWidth-rect.left+32);
       target.style.setProperty('--reveal-x',`${offset}px`);
-      const trigger=target.closest('.hero-bottom, .intro, .section-head, .project-meta, .project-art, .project-foot, .other-intro, .other-grid, .about, .contact-top, .contact, .footer')||target.parentElement;
+      const trigger=target.closest('.hero-bottom, .intro, .approach-head, .approach-grid, .section-head, .project-meta, .project-art, .project-foot, .project-story, .other-intro, .other-grid, .about, .contact-top, .contact, .footer')||target.parentElement;
       if(!revealTriggers.has(trigger)) revealTriggers.set(trigger,[]);
       revealTriggers.get(trigger).push(target);
     });
