@@ -274,6 +274,21 @@
     @media(prefers-reduced-motion:reduce){
       .approach-card,.project-steps li,.tile-steps{transition:none!important;opacity:1!important;transform:none!important}
     }
+
+    .process-board{margin-top:clamp(34px,5vw,66px);padding:clamp(18px,2.8vw,36px);border:1px solid var(--line);background:linear-gradient(135deg,#11140f,#0b0d0b 70%);overflow:hidden}
+    .process-heading{display:flex;justify-content:space-between;align-items:baseline;gap:30px;margin-bottom:20px}
+    .process-heading .mono,.process-gallery figcaption .mono{color:var(--acid)}
+    .process-heading p{max-width:520px;margin:0;color:#d1d3ca;font-size:clamp(14px,1.45vw,18px);line-height:1.4}
+    .process-gallery{display:grid;gap:12px}
+    .process-gallery.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .process-gallery.three-up{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .process-gallery figure{margin:0;min-width:0;background:#080908;border:1px solid #ffffff12;overflow:hidden}
+    .process-gallery img{display:block;width:100%;aspect-ratio:1.72;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.82)}
+    .process-gallery figure:hover img{transform:scale(1.035);filter:saturate(1)}
+    .process-gallery figcaption{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;color:var(--muted);font-size:11px;line-height:1.4}
+    .process-gallery figcaption .mono{font-size:9px}
+    @media(max-width:700px){.process-board{margin-top:30px;padding:15px}.process-heading{display:block}.process-heading p{margin-top:9px}.process-gallery.two-up,.process-gallery.three-up{grid-template-columns:1fr}.process-gallery img{aspect-ratio:1.55}.process-gallery figcaption{padding:11px 12px 13px}}
+    @media(prefers-reduced-motion:reduce){.process-gallery img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -331,6 +346,13 @@
           <li><span class="step-code mono">02 / INTERPRET</span><h4>Connect the system</h4><p>Live readings move from wearable to kiosk.</p></li>
           <li><span class="step-code mono">03 / RESPOND</span><h4>Make it personal</h4><p>The kiosk prepares a drink for the athlete’s needs.</p></li>
         </ol></div>
+        <section class="process-board hydra-process" aria-label="HydraSense design process">
+          <div class="process-heading"><span class="mono">01 / PROBLEM TO SYSTEM</span><p>Designing a response around the athlete’s needs in the moment.</p></div>
+          <div class="process-gallery two-up">
+            <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ff4bd246307411.69c1cc654790f.png" alt="HydraSense Behance board outlining the athlete hydration problem and design opportunity" loading="lazy" decoding="async"><figcaption><span class="mono">THE GAP</span><span>Blind fueling → a more informed response</span></figcaption></figure>
+            <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/59d7ff246307411.6b0f2c7302415.png" alt="HydraSense Behance board showing athlete context and hydration system research" loading="lazy" decoding="async"><figcaption><span class="mono">ATHLETE CONTEXT</span><span>Signals, routine and real-time decisions</span></figcaption></figure>
+          </div>
+        </section>
       </article>
       <div class="work-thread" aria-hidden="true"><span></span></div>
       <article class="project">
@@ -347,6 +369,14 @@
           <li><span class="step-code mono">02 / REFERENCE</span><h4>Study the barn owl</h4><p>Use its natural form and silent flight as a source of inspiration.</p></li>
           <li><span class="step-code mono">03 / REINTERPRET</span><h4>Translate the idea</h4><p>Carry that inspiration into a new aircraft form study.</p></li>
         </ol></div>
+        <section class="process-board r21-process-board" aria-label="R21 design process">
+          <div class="process-heading"><span class="mono">03 / FORM DEVELOPMENT</span><p>From a modern heritage utility direction to an evolved electric motorcycle form.</p></div>
+          <div class="process-gallery three-up">
+            <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/fc1943246307411.6b0f04bcefa49.png" alt="R21 Behance process board: modern heritage utility moodboard and design direction" loading="lazy" decoding="async"><figcaption><span class="mono">01 / DIRECTION</span><span>Modern heritage utility</span></figcaption></figure>
+            <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0c645b246307411.6b0f04bcf1258.png" alt="R21 motorcycle sketches exploring layout and form" loading="lazy" decoding="async"><figcaption><span class="mono">02 / SKETCH</span><span>Exploring proportion and character</span></figcaption></figure>
+            <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/7dc8b0246307411.6b0f04bcebce6.png" alt="R21 motorcycle form evolution from early studies to the developed design" loading="lazy" decoding="async"><figcaption><span class="mono">03 / EVOLVE</span><span>Comparing form iterations</span></figcaption></figure>
+          </div>
+        </section>
       </article>
       <div class="work-thread" aria-hidden="true"><span></span></div>
       <article class="project">
