@@ -275,19 +275,18 @@
       .approach-card,.project-steps li,.tile-steps{transition:none!important;opacity:1!important;transform:none!important}
     }
 
-    .process-board{margin-top:clamp(34px,5vw,66px);padding:clamp(18px,2.8vw,36px);border:1px solid var(--line);background:linear-gradient(135deg,#11140f,#0b0d0b 70%);overflow:hidden}
-    .process-heading{display:flex;justify-content:space-between;align-items:baseline;gap:30px;margin-bottom:20px}
+    .process-board{margin-top:clamp(38px,6vw,76px);padding:0;background:transparent}
+    .process-heading{display:flex;justify-content:space-between;align-items:baseline;gap:30px;margin-bottom:24px}
     .process-heading .mono,.process-gallery figcaption .mono{color:var(--acid)}
     .process-heading p{max-width:520px;margin:0;color:#d1d3ca;font-size:clamp(14px,1.45vw,18px);line-height:1.4}
-    .process-gallery{display:grid;gap:12px}
-    .process-gallery.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .process-gallery.three-up{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .process-gallery figure{margin:0;min-width:0;background:#080908;border:1px solid #ffffff12;overflow:hidden}
-    .process-gallery img{display:block;width:100%;aspect-ratio:1.72;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.82)}
-    .process-gallery figure:hover img{transform:scale(1.035);filter:saturate(1)}
-    .process-gallery figcaption{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;color:var(--muted);font-size:11px;line-height:1.4}
-    .process-gallery figcaption .mono{font-size:9px}
-    @media(max-width:700px){.process-board{margin-top:30px;padding:15px}.process-heading{display:block}.process-heading p{margin-top:9px}.process-gallery.two-up,.process-gallery.three-up{grid-template-columns:1fr}.process-gallery img{aspect-ratio:1.55}.process-gallery figcaption{padding:11px 12px 13px}}
+    .process-gallery{display:flex;gap:clamp(18px,3vw,38px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6f8610 transparent;padding:0 0 12px}
+    .process-gallery.two-up,.process-gallery.three-up{grid-template-columns:none}
+    .process-gallery figure{flex:0 0 min(88%,1000px);margin:0;min-width:0;background:transparent;overflow:visible;scroll-snap-align:start}
+    .process-gallery img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transition:filter .45s;filter:saturate(.88)}
+    .process-gallery figure:hover img{filter:saturate(1)}
+    .process-gallery figcaption{display:flex;flex-direction:row;align-items:baseline;gap:14px;padding:13px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
+    .process-gallery figcaption .mono{font-size:9px;white-space:nowrap}
+    @media(max-width:700px){.process-board{margin-top:32px}.process-heading{display:block}.process-heading p{margin-top:9px}.process-gallery{gap:14px}.process-gallery figure{flex-basis:92%}.process-gallery figcaption{gap:10px;font-size:10px}}
     @media(prefers-reduced-motion:reduce){.process-gallery img{transition:none!important}}
 </style>
 </head>
@@ -348,7 +347,7 @@
         </ol></div>
         <section class="process-board hydra-process" aria-label="HydraSense design process">
           <div class="process-heading"><span class="mono">01 / PROBLEM TO SYSTEM</span><p>Designing a response around the athlete’s needs in the moment.</p></div>
-          <div class="process-gallery two-up">
+          <div class="process-gallery two-up" tabindex="0" aria-label="HydraSense process slides; scroll horizontally to explore">
             <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/de25e7246307411.6b0f2983a03e0.png" alt="HydraSense Behance board showing the biometric wearable and adaptive dispenser" loading="lazy" decoding="async"><figcaption><span class="mono">SYSTEM COMPONENTS</span><span>Biometric wearable + adaptive dispenser</span></figcaption></figure>
             <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/66aba6246307411.6b0f2983a1c37.png" alt="HydraSense early form studies for the wearable armband and hydration kiosk" loading="lazy" decoding="async"><figcaption><span class="mono">FORM STUDIES</span><span>Exploring wearable and kiosk forms</span></figcaption></figure>
           </div>
@@ -388,7 +387,7 @@
         </ol></div>
         <section class="process-board r21-process-board" aria-label="R21 design process">
           <div class="process-heading"><span class="mono">03 / FORM DEVELOPMENT</span><p>From a modern heritage utility direction to an evolved electric motorcycle form.</p></div>
-          <div class="process-gallery three-up">
+          <div class="process-gallery three-up" tabindex="0" aria-label="R21 process slides; scroll horizontally to explore">
             <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/fc1943246307411.6b0f04bcefa49.png" alt="R21 Behance process board: modern heritage utility moodboard and design direction" loading="lazy" decoding="async"><figcaption><span class="mono">01 / DIRECTION</span><span>Modern heritage utility</span></figcaption></figure>
             <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0c645b246307411.6b0f04bcf1258.png" alt="R21 motorcycle sketches exploring layout and form" loading="lazy" decoding="async"><figcaption><span class="mono">02 / SKETCH</span><span>Exploring proportion and character</span></figcaption></figure>
             <figure><img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/7dc8b0246307411.6b0f04bcebce6.png" alt="R21 motorcycle form evolution from early studies to the developed design" loading="lazy" decoding="async"><figcaption><span class="mono">03 / EVOLVE</span><span>Comparing form iterations</span></figcaption></figure>
